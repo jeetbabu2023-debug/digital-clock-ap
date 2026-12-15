@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Round Clock</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#071426,#173b61);
+ color:white;
+}
+
+.app{
+ width:100%;
+ max-width:430px;
+ text-align:center;
+ padding:25px 15px;
+}
+
+h2{
+ font-size:22px;
+ letter-spacing:3px;
+ margin-bottom:35px;
+}
+
+.clock{
+ width:min(82vw,330px);
+ height:min(82vw,330px);
+ margin:auto;
+ position:relative;
+ border-radius:50%;
+ background:radial-gradient(circle,#203d60,#0b1b30);
+ border:8px solid #d5b56b;
+ box-shadow:0 0 25px #0008,
+ inset 0 0 20px #0008;
+}
+
+.number{
+ position:absolute;
+ width:100%;
+ height:100%;
+ display:flex;
+ justify-content:center;
+ font-size:25px;
+ font-weight:bold;
+ padding-top:12px;
+ transform:rotate(var(--angle));
+}
+
+.number span{
+ transform:rotate(calc(-1 * var(--angle)));
+}
+
+.hand{
+ position:absolute;
+ left:50%;
+ bottom:50%;
+ transform-origin:bottom;
+ border-radius:10px;
+ transform:translateX(-50%) rotate(0deg);
+}
+
+.hour{
+ width:7px;
+ height:25%;
+ background:#fff;
+}
+
+.minute{
+ width:5px;
+ height:34%;
+ background:#d8d8d8;
+}
+
+.second{
+ width:2px;
+ height:39%;
+ background:#ff5555;
+}
+
+.center{
+ position:absolute;
+ width:15px;
+ height:15px;
+ border-radius:50%;
+ background:#d5b56b;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ z-index:5;
+}
+
+.date{
+ margin-top:35px;
+ font-size:23px;
+ font-weight:bold;
+}
+
+.day{
+ margin-top:10px;
+ font-size:16px;
+ color:#c5d6ed;
+}
+
+.digital{
+ margin-top:20px;
+ font-size:21px;
+ letter-spacing:2px;
+ color:#e6c77e;
+}
+
+button{
+ margin-top:25px;
+ padding:12px 25px;
+ border:0;
+ border-radius:25px;
+ background:#d5b56b;
+ color:#14233a;
+ font-weight:bold;
+ font-size:15px;
+}
+
+.light{
+ background:#e9edf4;
+ color:#17243a;
+}
+
+.light .clock{
+ background:radial-gradient(circle,#fff,#dbe4f0);
+ border-color:#b38a42;
+}
+
+.light .hour{background:#182c48}
+.light .minute{background:#334b68}
+.light .day{color:#334b68}
+.light .digital{color:#946b24}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<h2>ANALOG CLOCK</h2>
+
+<div class="clock" id="clock">
+
+<div class="number" style="--angle:0deg"><span>12</span></div>
+<div class="number" style="--angle:30deg"><span>1</span></div>
+<div class="number" style="--angle:60deg"><span>2</span></div>
+<div class="number" style="--angle:90deg"><span>3</span></div>
+<div class="number" style="--angle:120deg"><span>4</span></div>
+<div class="number" style="--angle:150deg"><span>5</span></div>
+<div class="number" style="--angle:180deg"><span>6</span></div>
+<div class="number" style="--angle:210deg"><span>7</span></div>
+<div class="number" style="--angle:240deg"><span>8</span></div>
+<div class="number" style="--angle:270deg"><span>9</span></div>
+<div class="number" style="--angle:300deg"><span>10</span></div>
+<div class="number" style="--angle:330deg"><span>11</span></div>
+
+<div class="hand hour" id="hour"></div>
+<div class="hand minute" id="minute"></div>
+<div class="hand second" id="second"></div>
+<div class="center"></div>
+
+</div>
+
+<div class="date" id="date"></div>
+<div class="day" id="day"></div>
+<div class="digital" id="digital"></div>
+
+<button onclick="changeTheme()">Change Theme</button>
+
+</div>
+
+<script>
+function updateClock(){
+
+ const now=new Date();
+
+ const seconds=now.getSeconds();
+ const minutes=now.getMinutes();
+ const hours=now.getHours();
+
+ const secondAngle=seconds*6;
+ const minuteAngle=minutes*6+seconds*0.1;
+ const hourAngle=(hours%12)*30+minutes*0.5;
+
+ document.getElementById("second").style.transform=
+ `translateX(-50%) rotate(${secondAngle}deg)`;
+
+ document.getElementById("minute").style.transform=
+ `translateX(-50%) rotate(${minuteAngle}deg)`;
+
+ document.getElementById("hour").style.transform=
+ `translateX(-50%) rotate(${hourAngle}deg)`;
+
+ document.getElementById("date").textContent=
+ now.toLocaleDateString("bn-BD",{
+ day:"numeric",month:"long",year:"numeric"
+ });
+
+ document.getElementById("day").textContent=
+ now.toLocaleDateString("bn-BD",{
+ weekday:"long"
+ });
+
+ document.getElementById("digital").textContent=
+ now.toLocaleTimeString("en-IN",{
+ hour:"2-digit",minute:"2-digit",second:"2-digit",
+ hour12:true
+ });
+}
+
+function changeTheme(){
+ document.body.classList.toggle("light");
+}
+
+updateClock();
+setInterval(updateClock,1000);
+</script>
+
+</body>
+  </html>
+  
